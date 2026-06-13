@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<!-- saved from url=(0089)file:///Users/edturner/Downloads/sesion_4_consumidor_segmentacion_posicionamiento(1).html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 4 — Consumidor cultural, segmentación y posicionamiento</title>
+<link href="./index_files/css2" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #F5F0E8;
+  --white: #FDFCF9;
+  --terracotta: #B5552A;
+  --terracotta-light: #D4724A;
+  --ochre: #C49A3C;
+  --moss: #5C7A4E;
+  --slate: #3D5468;
+  --slate-light: #6B8A9E;
+  --ink: #1E1A16;
+  --ink-soft: #3D3530;
+  --mid: #8A7E74;
+  --border: #DDD5C8;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Source Sans 3', system-ui, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--ink);
+  font-family: var(--sans);
+  overflow: hidden;
+}
+
+.deck {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  background: var(--cream);
+  overflow: hidden;
+}
+.slide.active { display: flex; }
+
+.progress-bar {
+  position: fixed;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: var(--terracotta);
+  transition: width 0.4s ease;
+  z-index: 100;
+}
+
+.counter {
+  position: fixed;
+  bottom: 14px; right: 20px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--mid);
+  z-index: 100;
+}
+
+.nav {
+  position: fixed;
+  bottom: 10px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 8px;
+  z-index: 100;
+}
+.nav button {
+  background: none; border: 1px solid var(--border);
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--mid);
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.nav button:hover { background: var(--white); color: var(--ink); border-color: var(--ink); }
+
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px 14px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.slide-tag {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 3px;
+}
+.slide-h1 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.slide-number-bg {
+  font-family: var(--serif);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+  user-select: none;
+}
+
+/* PORTADA */
+.slide-portada {
+  background: var(--white);
+  justify-content: center;
+  padding: 60px;
+  overflow: hidden;
+}
+.portada-rule-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: var(--terracotta);
+}
+.portada-session-tag {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 20px;
+}
+.portada-title {
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  max-width: 680px;
+  margin-bottom: 8px;
+}
+.portada-subtitle {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--mid);
+  margin-bottom: 36px;
+}
+.portada-divider {
+  width: 48px;
+  height: 2px;
+  background: var(--ochre);
+  margin-bottom: 24px;
+}
+.portada-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.portada-meta-line {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--mid);
+}
+.portada-deco {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--serif);
+  font-size: 200px;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+  user-select: none;
+  opacity: 0.5;
+}
+
+/* APERTURA */
+.slide-apertura {
+  justify-content: center;
+  align-items: center;
+  padding: 60px;
+  background: var(--cream);
+}
+.apertura-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 24px;
+}
+.apertura-pregunta {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.45;
+  max-width: 760px;
+  margin-bottom: 32px;
+}
+.apertura-rule {
+  width: 40px;
+  height: 2px;
+  background: var(--ochre);
+  margin: 0 auto 24px;
+}
+.apertura-instruction {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--mid);
+  text-align: center;
+}
+
+/* AGENDA */
+.agenda-body {
+  flex: 1;
+  padding: 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+.agenda-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 14px 20px;
+  background: var(--white);
+  border-left: 3px solid var(--border);
+}
+.agenda-item.terracotta { border-color: var(--terracotta); }
+.agenda-item.ochre { border-color: var(--ochre); }
+.agenda-item.moss { border-color: var(--moss); }
+.agenda-item.slate { border-color: var(--slate); }
+.agenda-tiempo {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--mid);
+  min-width: 55px;
+  margin-top: 2px;
+}
+.agenda-titulo {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.agenda-desc {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--mid);
+}
+
+/* BLOQUES */
+.bloque-band {
+  height: 4px;
+  flex-shrink: 0;
+}
+.bloque-band.b1 { background: var(--terracotta); }
+.bloque-band.b2 { background: var(--moss); }
+.bloque-band.b3 { background: var(--slate); }
+
+.concepto-body {
+  flex: 1;
+  padding: 32px 40px;
+  display: flex;
+  gap: 32px;
+}
+.concepto-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.concepto-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 12px;
+}
+.concepto-texto {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.concepto-frase {
+  padding: 16px 18px;
+  background: var(--white);
+  border-left: 3px solid var(--ochre);
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.concepto-right {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+.concepto-punto {
+  padding: 14px 16px;
+  background: var(--white);
+  border-top: 2px solid var(--ochre);
+}
+.concepto-punto-num {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--ochre);
+  margin-bottom: 4px;
+}
+.concepto-punto-texto {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.ideas-body {
+  flex: 1;
+  padding: 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+.idea-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 16px 20px;
+  background: var(--white);
+}
+.idea-num {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+  min-width: 36px;
+}
+.idea-titulo {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.idea-desc {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.caso-body {
+  flex: 1;
+  padding: 28px 40px;
+  display: flex;
+  gap: 28px;
+}
+.caso-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.caso-kicker {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--terracotta);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.caso-desc {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+.caso-pregunta {
+  padding: 14px 16px;
+  background: var(--white);
+  border-left: 3px solid var(--terracotta);
+}
+.caso-pregunta-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 4px;
+}
+.caso-pregunta-texto {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.caso-right {
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+.caso-dato {
+  padding: 12px 14px;
+  background: var(--white);
+  border-top: 2px solid var(--border);
+}
+.caso-dato-label {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 3px;
+}
+.caso-dato-texto {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.formula-body {
+  flex: 1;
+  padding: 34px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+.formula-box {
+  background: var(--white);
+  padding: 28px 34px;
+  border-left: 4px solid var(--slate);
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.formula-highlight { color: var(--terracotta); font-style: italic; }
+.formula-note {
+  font-family: var(--sans);
+  color: var(--mid);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ejercicio-body {
+  flex: 1;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+.ejercicio-instruccion {
+  padding: 24px 28px;
+  background: var(--white);
+  border-left: 4px solid var(--moss);
+}
+.ejercicio-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 10px;
+}
+.ejercicio-texto {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.ejercicio-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.ejercicio-step {
+  background: var(--white);
+  padding: 12px;
+  min-height: 92px;
+}
+.ejercicio-step-num {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--terracotta);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.ejercicio-step-text {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+.ejercicio-nota {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--mid);
+}
+
+.tarea-body {
+  flex: 1;
+  padding: 28px 40px;
+  display: flex;
+  gap: 28px;
+}
+.tarea-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+.tarea-instruccion {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+.tarea-punto {
+  display: flex;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--white);
+}
+.tarea-punto-num {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--terracotta);
+  min-width: 18px;
+  margin-top: 1px;
+}
+.tarea-punto-texto {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.tarea-right {
+  width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+.tarea-meta {
+  padding: 14px 16px;
+  background: var(--white);
+  border-top: 2px solid var(--terracotta);
+}
+.tarea-meta-label {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 4px;
+}
+.tarea-meta-texto {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.cierre-question {
+  padding: 16px;
+  background: var(--cream);
+  border-left: 3px solid var(--ochre);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- SLIDE 1 -->
+<div class="slide slide-portada active">
+  <div class="portada-rule-top"></div>
+  <div class="portada-session-tag">Marketing Cultural · Explayarte · Sesión 4</div>
+  <div class="portada-title">El comportamiento del consumidor cultural</div>
+  <div class="portada-subtitle">Segmentación y posicionamiento para festivales</div>
+  <div class="portada-divider"></div>
+  <div class="portada-meta">
+    <div class="portada-meta-line">Licenciatura en Producción e Industria de la Música</div>
+    <div class="portada-meta-line">Noveno Cuatrimestre · Ed Turner</div>
+  </div>
+  <div class="portada-deco">4</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide slide-apertura">
+  <div class="apertura-label">Para arrancar</div>
+  <div class="apertura-pregunta">Piensa en la última vez que dijiste: “sí iría a ese festival”.<br>¿Qué fue lo que te convenció?</div>
+  <div class="apertura-rule"></div>
+  <div class="apertura-instruction">Escribe tu respuesta en el chat de Meet</div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Sesión 4</div>
+      <div class="slide-h1">Lo que vamos a ver hoy</div>
+    </div>
+    <div class="slide-number-bg">4</div>
+  </div>
+  <div class="agenda-body">
+    <div class="agenda-item terracotta">
+      <div class="agenda-tiempo">5 min</div>
+      <div>
+        <div class="agenda-titulo">Apertura</div>
+        <div class="agenda-desc">Pregunta de arranque + conexión con decisiones reales de consumo cultural</div>
+      </div>
+    </div>
+    <div class="agenda-item ochre">
+      <div class="agenda-tiempo">15 min</div>
+      <div>
+        <div class="agenda-titulo">Bloque 1 — Comportamiento del consumidor cultural actual</div>
+        <div class="agenda-desc">Cómo decide, qué valora y por qué un festival empieza antes del evento · Caso: Bahidorá</div>
+      </div>
+    </div>
+    <div class="agenda-item moss">
+      <div class="agenda-tiempo">15 min</div>
+      <div>
+        <div class="agenda-titulo">Bloque 2 — Segmentación de públicos</div>
+        <div class="agenda-desc">Motivaciones, vínculo y barreras · Caso: FIL Guadalajara</div>
+      </div>
+    </div>
+    <div class="agenda-item slate">
+      <div class="agenda-tiempo">15 min</div>
+      <div>
+        <div class="agenda-titulo">Bloque 3 — Posicionamiento</div>
+        <div class="agenda-desc">Cómo ocupar un lugar claro en la mente del público · Caso: Guelaguetza</div>
+      </div>
+    </div>
+    <div class="agenda-item" style="border-color:var(--mid)">
+      <div class="agenda-tiempo">10 min</div>
+      <div>
+        <div class="agenda-titulo">Ejercicio + tarea + cierre</div>
+        <div class="agenda-desc">Segmentar un festival y construir una frase básica de posicionamiento</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+  <div class="bloque-band b1"></div>
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Bloque 1 · Consumidor cultural actual</div>
+      <div class="slide-h1">Consumir cultura no es solo comprar un boleto</div>
+    </div>
+    <div class="slide-number-bg">4</div>
+  </div>
+  <div class="concepto-body">
+    <div class="concepto-left">
+      <div class="concepto-label">Concepto central</div>
+      <div class="concepto-texto">
+        El consumidor cultural actual no solo compra acceso a un evento. Compra una promesa de experiencia, una posibilidad de pertenencia y una forma de decir algo sobre sí mismo.
+      </div>
+      <div class="concepto-frase">Un festival compite por atención, tiempo, dinero, confianza e identidad.</div>
+    </div>
+    <div class="concepto-right">
+      <div class="concepto-punto"><div class="concepto-punto-num">FACTOR 1</div><div class="concepto-punto-texto">Cartel, reputación y curaduría</div></div>
+      <div class="concepto-punto"><div class="concepto-punto-num">FACTOR 2</div><div class="concepto-punto-texto">Amigos, comunidad y pertenencia</div></div>
+      <div class="concepto-punto"><div class="concepto-punto-num">FACTOR 3</div><div class="concepto-punto-texto">Precio, ubicación y logística</div></div>
+      <div class="concepto-punto"><div class="concepto-punto-num">FACTOR 4</div><div class="concepto-punto-texto">Estética, contenido y conversación social</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+  <div class="bloque-band b1"></div>
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Bloque 1 · Consumidor cultural actual</div>
+      <div class="slide-h1">Tres ideas para entender cómo decide</div>
+    </div>
+    <div class="slide-number-bg">5</div>
+  </div>
+  <div class="ideas-body">
+    <div class="idea-item"><div class="idea-num">1</div><div><div class="idea-titulo">La decisión es emocional, social y práctica</div><div class="idea-desc">La gente evalúa si le emociona el cartel, si se imagina ahí, si sus amigos van, si puede pagarlo y si la experiencia le da confianza.</div></div></div>
+    <div class="idea-item"><div class="idea-num">2</div><div><div class="idea-titulo">El consumo cultural construye identidad</div><div class="idea-desc">Ir a un festival también comunica algo: gustos, valores, escena, estilo de vida o pertenencia a una comunidad cultural.</div></div></div>
+    <div class="idea-item"><div class="idea-num">3</div><div><div class="idea-titulo">La experiencia empieza antes del evento</div><div class="idea-desc">El cartel, el diseño, los contenidos, los comentarios, los memes y la compra del boleto ya forman parte de la experiencia.</div></div></div>
+  </div>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide">
+  <div class="bloque-band b1"></div>
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Bloque 1 · Caso — Comportamiento del consumidor</div>
+      <div class="slide-h1">Bahidorá: cuando el festival es una promesa de experiencia</div>
+    </div>
+    <div class="slide-number-bg">6</div>
+  </div>
+  <div class="caso-body">
+    <div class="caso-left">
+      <div class="caso-kicker">Festival musical y experiencial</div>
+      <div class="caso-desc">Bahidorá funciona como un buen caso porque no se entiende solamente desde el lineup. Su atractivo vive en la combinación de música, naturaleza, hospedaje, comunidad, estética y escapismo de fin de semana.</div>
+      <div class="caso-desc">Para muchos asistentes, la pregunta no es solo “¿quién toca?”, sino “¿quiero vivir ese mundo por unos días?”. Eso cambia la forma de comunicar y vender la experiencia.</div>
+      <div class="caso-pregunta">
+        <div class="caso-pregunta-label">Pregunta para el grupo</div>
+        <div class="caso-pregunta-texto">¿Qué pesa más en este caso: el cartel, el lugar, la comunidad o la idea de escapar de la rutina?</div>
+      </div>
+    </div>
+    <div class="caso-right">
+      <div class="caso-dato"><div class="caso-dato-label">Motivación</div><div class="caso-dato-texto">Vivir una experiencia completa, no solo ver conciertos.</div></div>
+      <div class="caso-dato"><div class="caso-dato-label">Deseo</div><div class="caso-dato-texto">Desconexión, descubrimiento, estética y pertenencia.</div></div>
+      <div class="caso-dato"><div class="caso-dato-label">Barrera</div><div class="caso-dato-texto">Precio, traslado, tiempo y confianza logística.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7 -->
+<div class="slide">
+  <div class="bloque-band b2"></div>
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Bloque 2 · Segmentación</div>
+      <div class="slide-h1">Segmentar no es decir “jóvenes de 18 a 35”</div>
+    </div>
+    <div class="slide-number-bg">7</div>
+  </div>
+  <div class="concepto-body">
+    <div class="concepto-left">
+      <div class="concepto-label" style="color:var(--moss)">Concepto central</div>
+      <div class="concepto-texto">Segmentar es entender que no todo el público llega por la misma razón, espera lo mismo ni necesita el mismo mensaje para decidir acercarse a un festival.</div>
+      <div class="concepto-frase">Dos personas pueden comprar el mismo boleto por razones completamente distintas.</div>
+    </div>
+    <div class="concepto-right">
+      <div class="concepto-punto"><div class="concepto-punto-num" style="color:var(--moss)">ERROR 1</div><div class="concepto-punto-texto">Pensar que edad = segmento</div></div>
+      <div class="concepto-punto"><div class="concepto-punto-num" style="color:var(--moss)">ERROR 2</div><div class="concepto-punto-texto">Hablarle igual a todos</div></div>
+      <div class="concepto-punto"><div class="concepto-punto-num" style="color:var(--moss)">ERROR 3</div><div class="concepto-punto-texto">Ignorar barreras reales de asistencia</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8 -->
+<div class="slide">
+  <div class="bloque-band b2"></div>
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Bloque 2 · Segmentación</div>
+      <div class="slide-h1">Tres formas útiles de segmentar públicos</div>
+    </div>
+    <div class="slide-number-bg">8</div>
+  </div>
+  <div class="ideas-body">
+    <div class="idea-item"><div class="idea-num">1</div><div><div class="idea-titulo">Por motivación</div><div class="idea-desc">Van por artistas, por descubrir, por plan social, por prestigio, por tradición, por identidad o por vivir algo que no encuentran en otro lugar.</div></div></div>
+    <div class="idea-item"><div class="idea-num">2</div><div><div class="idea-titulo">Por nivel de vínculo</div><div class="idea-desc">Curiosos, asistentes ocasionales, fans recurrentes, comunidad activa o embajadores orgánicos del festival.</div></div></div>
+    <div class="idea-item"><div class="idea-num">3</div><div><div class="idea-titulo">Por barreras</div><div class="idea-desc">Precio, distancia, seguridad, falta de compañía, desconocimiento de la programación o sensación de que “ese festival no es para mí”.</div></div></div>
+  </div>
+</div>
+
+<!-- SLIDE 9 -->
+<div class="slide">
+  <div class="bloque-band b2"></div>
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Bloque 2 · Caso — Segmentación</div>
+      <div class="slide-h1">FIL Guadalajara: un festival, muchos públicos</div>
+    </div>
+    <div class="slide-number-bg">9</div>
+  </div>
+  <div class="caso-body">
+    <div class="caso-left">
+      <div class="caso-kicker" style="color:var(--moss)">Festival cultural y feria editorial</div>
+      <div class="caso-desc">La FIL Guadalajara es un caso ideal para segmentación porque funciona al mismo tiempo como feria profesional, encuentro literario, experiencia educativa, evento cultural y punto de reunión para lectores.</div>
+      <div class="caso-desc">El reto de comunicación no es explicar una sola cosa a un solo público, sino diseñar mensajes distintos para personas que llegan con objetivos diferentes.</div>
+      <div class="caso-pregunta" style="border-left-color:var(--moss)">
+        <div class="caso-pregunta-label" style="color:var(--moss)">Pregunta para el grupo</div>
+        <div class="caso-pregunta-texto">¿Le hablarías igual a un editor, a una familia, a un autor, a un estudiante y a un lector casual?</div>
+      </div>
+    </div>
+    <div class="caso-right">
+      <div class="caso-dato"><div class="caso-dato-label">Segmento 1</div><div class="caso-dato-texto">Profesionales editoriales: negocio, networking y derechos.</div></div>
+      <div class="caso-dato"><div class="caso-dato-label">Segmento 2</div><div class="caso-dato-texto">Lectores: autores, novedades y experiencia cultural.</div></div>
+      <div class="caso-dato"><div class="caso-dato-label">Segmento 3</div><div class="caso-dato-texto">Estudiantes y familias: aprendizaje, descubrimiento y actividades.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10 -->
+<div class="slide">
+  <div class="bloque-band b3"></div>
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Bloque 3 · Posicionamiento</div>
+      <div class="slide-h1">Posicionar es ocupar un lugar claro</div>
+    </div>
+    <div class="slide-number-bg">10</div>
+  </div>
+  <div class="concepto-body">
+    <div class="concepto-left">
+      <div class="concepto-label" style="color:var(--slate)">Concepto central</div>
+      <div class="concepto-texto">El posicionamiento responde una pregunta sencilla pero poderosa: ¿para quién existe este festival y por qué debería importarle?</div>
+      <div class="concepto-frase">Un festival no se posiciona para gustarle a todos. Se posiciona para ser claramente relevante para alguien.</div>
+    </div>
+    <div class="concepto-right">
+      <div class="concepto-punto"><div class="concepto-punto-num" style="color:var(--slate)">IDEA 1</div><div class="concepto-punto-texto">Posicionarse implica renunciar</div></div>
+      <div class="concepto-punto"><div class="concepto-punto-num" style="color:var(--slate)">IDEA 2</div><div class="concepto-punto-texto">Se demuestra en cada decisión</div></div>
+      <div class="concepto-punto"><div class="concepto-punto-num" style="color:var(--slate)">IDEA 3</div><div class="concepto-punto-texto">Facilita la decisión del público</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11 -->
+<div class="slide">
+  <div class="bloque-band b3"></div>
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Bloque 3 · Posicionamiento</div>
+      <div class="slide-h1">Una fórmula simple para construirlo</div>
+    </div>
+    <div class="slide-number-bg">11</div>
+  </div>
+  <div class="formula-body">
+    <div class="formula-box">
+      Para <span class="formula-highlight">[segmento específico]</span>,<br>
+      <span class="formula-highlight">[nombre del festival]</span> es <span class="formula-highlight">[tipo de experiencia]</span>,<br>
+      que ofrece <span class="formula-highlight">[beneficio principal]</span>,<br>
+      porque <span class="formula-highlight">[razón para creer]</span>.
+    </div>
+    <div class="formula-note">Esta fórmula no tiene que usarse de forma pública. Sirve para ordenar internamente la propuesta de valor del festival antes de convertirla en comunicación.</div>
+  </div>
+</div>
+
+<!-- SLIDE 12 -->
+<div class="slide">
+  <div class="bloque-band b3"></div>
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Bloque 3 · Caso — Posicionamiento</div>
+      <div class="slide-h1">Guelaguetza: identidad cultural como posición</div>
+    </div>
+    <div class="slide-number-bg">12</div>
+  </div>
+  <div class="caso-body">
+    <div class="caso-left">
+      <div class="caso-kicker" style="color:var(--slate)">Festival cultural y patrimonio vivo</div>
+      <div class="caso-desc">La Guelaguetza no compite solo como evento de entretenimiento. Su fuerza está en presentarse como una expresión de identidad, tradición, comunidad, territorio y orgullo cultural de Oaxaca.</div>
+      <div class="caso-desc">Su posicionamiento se sostiene porque cada elemento refuerza la misma idea: danzas, música, vestimenta, gastronomía, comunidades, turismo y memoria colectiva.</div>
+      <div class="caso-pregunta" style="border-left-color:var(--slate)">
+        <div class="caso-pregunta-label" style="color:var(--slate)">Pregunta para el grupo</div>
+        <div class="caso-pregunta-texto">¿Qué pasaría si la Guelaguetza se comunicara como “un show de baile” y no como una fiesta de identidad cultural?</div>
+      </div>
+    </div>
+    <div class="caso-right">
+      <div class="caso-dato"><div class="caso-dato-label">Posición</div><div class="caso-dato-texto">La gran celebración de identidad cultural oaxaqueña.</div></div>
+      <div class="caso-dato"><div class="caso-dato-label">Razón para creer</div><div class="caso-dato-texto">Comunidades, tradición, danza, música y patrimonio vivo.</div></div>
+      <div class="caso-dato"><div class="caso-dato-label">Riesgo</div><div class="caso-dato-texto">Reducirla a espectáculo y perder profundidad cultural.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 13 -->
+<div class="slide">
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Ejercicio individual</div>
+      <div class="slide-h1">Segmenta un festival</div>
+    </div>
+    <div class="slide-number-bg">13</div>
+  </div>
+  <div class="ejercicio-body">
+    <div class="ejercicio-instruccion">
+      <div class="ejercicio-label">Instrucción</div>
+      <div class="ejercicio-texto">Elige un festival cultural o musical que conozcas y define tres segmentos de público. Después, escribe una frase básica de posicionamiento para uno de ellos.</div>
+    </div>
+    <div class="ejercicio-grid">
+      <div class="ejercicio-step"><div class="ejercicio-step-num">01</div><div class="ejercicio-step-text">Nombre del festival</div></div>
+      <div class="ejercicio-step"><div class="ejercicio-step-num">02</div><div class="ejercicio-step-text">Tres segmentos de público</div></div>
+      <div class="ejercicio-step"><div class="ejercicio-step-num">03</div><div class="ejercicio-step-text">Qué busca cada segmento</div></div>
+      <div class="ejercicio-step"><div class="ejercicio-step-num">04</div><div class="ejercicio-step-text">Qué barrera podría tener</div></div>
+      <div class="ejercicio-step"><div class="ejercicio-step-num">05</div><div class="ejercicio-step-text">Frase de posicionamiento</div></div>
+    </div>
+    <div class="ejercicio-nota">Después de escribirlo, 2 o 3 personas comparten su ejemplo con el grupo.</div>
+  </div>
+</div>
+
+<!-- SLIDE 14 -->
+<div class="slide">
+  <div class="slide-header">
+    <div>
+      <div class="slide-tag">Tarea + cierre</div>
+      <div class="slide-h1">Mapa de públicos y posicionamiento de un festival</div>
+    </div>
+    <div class="slide-number-bg">14</div>
+  </div>
+  <div class="tarea-body">
+    <div class="tarea-left">
+      <div class="tarea-instruccion">Para la siguiente sesión, elige un festival cultural o musical y desarrolla un análisis breve.</div>
+      <div class="tarea-punto"><div class="tarea-punto-num">1</div><div class="tarea-punto-texto">Nombre y descripción breve del festival.</div></div>
+      <div class="tarea-punto"><div class="tarea-punto-num">2</div><div class="tarea-punto-texto">Tres segmentos de público definidos por motivación, comportamiento o vínculo.</div></div>
+      <div class="tarea-punto"><div class="tarea-punto-num">3</div><div class="tarea-punto-texto">Necesidades y barreras de cada segmento.</div></div>
+      <div class="tarea-punto"><div class="tarea-punto-num">4</div><div class="tarea-punto-texto">Posicionamiento actual del festival y propuesta de mejora.</div></div>
+    </div>
+    <div class="tarea-right">
+      <div class="tarea-meta"><div class="tarea-meta-label">Formato</div><div class="tarea-meta-texto">PDF o Word</div></div>
+      <div class="tarea-meta"><div class="tarea-meta-label">Extensión</div><div class="tarea-meta-texto">1 a 2 cuartillas</div></div>
+      <div class="tarea-meta"><div class="tarea-meta-label">Entrega</div><div class="tarea-meta-texto">Antes de la siguiente sesión</div></div>
+      <div class="cierre-question">Pregunta de salida:<br>¿Qué cambia cuando dejamos de pensar en “el público” como una masa?</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="progress-bar" id="progressBar" style="width: 7.14286%;"></div>
+<div class="counter" id="counter">01 / 14</div>
+<div class="nav">
+  <button onclick="prevSlide()">‹</button>
+  <button onclick="nextSlide()">›</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+const progressBar = document.getElementById('progressBar');
+const counter = document.getElementById('counter');
+
+function showSlide(index) {
+  if (index < 0) index = slides.length - 1;
+  if (index >= slides.length) index = 0;
+  slides[current].classList.remove('active');
+  current = index;
+  slides[current].classList.add('active');
+  progressBar.style.width = ((current + 1) / slides.length * 100) + '%';
+  counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+}
+function nextSlide() { showSlide(current + 1); }
+function prevSlide() { showSlide(current - 1); }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
+});
+showSlide(0);
+</script>
+
+
+</body></html>
